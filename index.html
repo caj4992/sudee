@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sude ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  color: white;
+  overflow: hidden;
+}
+
+/* giriş ekranı */
+#login {
+  margin-top: 120px;
+}
+
+input {
+  padding: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+}
+
+button {
+  padding: 12px 20px;
+  font-size: 16px;
+  border: none;
+  border-radius: 10px;
+  background-color: #ff3366;
+  color: white;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+
+.container {
+  padding: 40px;
+}
+
+img {
+  width: 260px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+/* yazı animasyonu */
+.typing {
+  border-right: 3px solid white;
+  white-space: nowrap;
+  overflow: hidden;
+  display: inline-block;
+  animation: typing 4s steps(40), blink .7s infinite;
+}
+
+@keyframes typing {
+  from { width: 0 }
+  to { width: 100% }
+}
+
+@keyframes blink {
+  50% { border-color: transparent }
+}
+
+/* kalpler */
+.heart {
+  position: fixed;
+  color: #ff3366;
+  animation: float 5s linear infinite;
+}
+
+@keyframes float {
+  from { transform: translateY(100vh); }
+  to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- GİRİŞ (ŞİFRE) -->
+<div id="login">
+  <h2>🔐 Son kilit...</h2>
+  <p>İpucunu çöz ve kalbime ulaş</p>
+
+  <input type="text" id="password" placeholder="Şifreyi gir">
+  <br><br>
+  <button onclick="checkPassword()">Aç</button>
+
+  <p id="error"></p>
+</div>
+
+<!-- ANA İÇERİK -->
+<div id="content" class="hidden">
+  <div class="container">
+
+    <h1>🕵️ Tebrikler Sude!</h1>
+
+    <p class="typing">
+      İpuçlarını çözdün... ve kalbimi buldun ❤️
+    </p>
+
+    <br><br>
+
+    <button onclick="showSurprise()">Son sürprizi aç</button>
+
+    <div id="surprise" class="hidden">
+      <h2>Seni çok seviyorum 💕</h2>
+
+      <p>
+        29.04.2026'dan beri hayatım bambaşka.  
+        Sen sadece sevgilim değil,  
+        en güzel hikayemsin ❤️
+      </p>
+
+      <img src="foto.jpg">
+
+      <p id="counter"></p>
+    </div>
+
+  </div>
+</div>
+
+<!-- MÜZİK -->
+<audio id="music" loop>
+  <source src="muzik.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// ŞİFRE (DEĞİŞTİREBİLİRSİN)
+let correctPassword = "sude2904";
+
+function checkPassword() {
+  let input = document.getElementById("password").value.toLowerCase();
+
+  if (input === correctPassword) {
+    document.getElementById("login").style.display = "none";
+    document.getElementById("content").style.display = "block";
+
+    document.getElementById("music").play();
+  } else {
+    document.getElementById("error").innerHTML = "Yanlış ipucu... tekrar dene 🕵️";
+  }
+}
+
+// sürpriz
+function showSurprise() {
+  document.getElementById("surprise").style.display = "block";
+}
+
+// gün sayacı
+let startDate = new Date("2026-04-29");
+let today = new Date();
+let diff = Math.floor((today - startDate) / (1000 * 60 * 60 * 24));
+
+document.getElementById("counter").innerHTML =
+  diff + " gündür birlikteyiz 💖";
+
+// kalp animasyonu
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = Math.random() * 20 + 20 + "px";
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 5000);
+}
+
+setInterval(createHeart, 300);
+
+</script>
+
+</body>
+</html>
